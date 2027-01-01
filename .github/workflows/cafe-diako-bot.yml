@@ -1,0 +1,47 @@
+name: Cafe Diaco Menu Bot
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cafe-diako-bot
+  cancel-in-progress: false
+
+jobs:
+  bot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run cafe diaco bot once
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          ADMIN_IDS: ${{ secrets.ADMIN_IDS }}
+          BOT_MODE: actions
+          USE_GITHUB: "0"
+          LOCAL_MENU: cafe-diako/menu.json
+          STATE_FILE: cafe-diako-bot/state.json
+          MENU_URL: https://arminlh.github.io/cafe-diako/
+        run: python3 cafe-diako-bot/cafe_diako_bot.py --once
+
+      - name: Publish menu changes
+        run: |
+          git config user.name "cafe-diako-bot"
+          git config user.email "cafe-diako-bot@users.noreply.github.com"
+          git add cafe-diako/menu.json cafe-diako-bot/state.json
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "menu update from diaco bot"
+            git push
+          fi
