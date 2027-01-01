@@ -49,11 +49,16 @@ a{color:inherit;text-decoration:none}
   background:radial-gradient(circle,#fff3d6,#f4c47c 55%,rgba(232,160,76,0) 78%);
   box-shadow:0 0 26px 12px var(--glow),0 26px 60px 22px rgba(232,160,76,.14)}
 .hero>*{position:relative}
-.logo{width:104px;height:104px;margin:6px auto 14px;border-radius:50%;overflow:hidden;
-  border:2px solid var(--amber);display:grid;place-items:center;
-  background:radial-gradient(circle at 50% 32%,#274034,#101a15 74%);
-  box-shadow:0 0 0 7px rgba(232,160,76,.10),0 18px 40px rgba(0,0,0,.55);
-  font-size:50px;font-weight:900;color:var(--amber2)}
+/* لوگو مثل پروفایل پیج: مشکی و نقره‌ای، سپر و خط دیاکو */
+.logo{width:118px;height:118px;margin:6px auto 14px;border-radius:50%;overflow:hidden;
+  border:1.5px solid #b9bec4;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:1px;background:#050505;
+  box-shadow:0 0 0 7px rgba(185,190,196,.08),0 18px 40px rgba(0,0,0,.6)}
+.logo .shield{width:34px;height:40px}
+.logo .lname{font-size:27px;font-weight:900;line-height:1.15;
+  background:linear-gradient(180deg,#fff,#9aa1a8);-webkit-background-clip:text;
+  background-clip:text;color:transparent}
+.logo .llatin{font-size:11px;font-style:italic;letter-spacing:.18em;color:#c7ccd2;direction:ltr}
 .logo img{width:100%;height:100%;object-fit:cover;display:block}
 h1{margin:0;font-size:clamp(38px,10vw,54px);font-weight:900;letter-spacing:-.5px}
 h1 .amber{color:var(--amber2)}
@@ -151,7 +156,13 @@ footer .fname{color:var(--amber2);font-weight:800;font-size:17px}
     <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="bulb"></div></div>
     <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="bulb"></div></div>
   </div>
-  <div class="logo" id="logo" aria-hidden="true">د</div>
+  <div class="logo" id="logo" aria-hidden="true">
+    <svg class="shield" viewBox="0 0 34 40" fill="none" stroke="#c7ccd2" stroke-width="1.6">
+      <path d="M17 2 31 7v13c0 9-6 14.5-14 18C9 34.5 3 29 3 20V7Z"/>
+      <path d="M8 15c3-2.4 6-2.4 9 .4 3-2.8 6-2.8 9-.4M9.5 22c2.4-1.8 5-1.8 7.5.2 2.5-2 5.1-2 7.5-.2"/>
+    </svg>
+    <span class="lname">دیاکو</span><span class="llatin">Diaco</span>
+  </div>
   <h1 id="cafe-name">کافه <span class="amber">دیاکو</span></h1>
   <div class="latin" id="cafe-latin">DIACO CAFE</div>
   <p class="tagline" id="cafe-tagline"></p>

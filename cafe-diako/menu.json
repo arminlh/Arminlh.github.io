@@ -2,11 +2,11 @@
  "cafe": {
   "address": "مراغه",
   "currency": "تومان",
-  "hours": "",
+  "hours": "هر روز ۸:۳۰ تا ۲۳:۳۰",
   "instagram": "@diaco__cafe",
   "name": "کافه دیاکو",
   "phone": "",
-  "tagline": "قهوه‌ی تازه در قلب مراغه؛ جایی برای مکث، گپ و طعم خوب",
+  "tagline": "Less noise, more coffee — سر و صدای کمتر، قهوه‌ی بیشتر",
   "latin": "DIACO CAFE"
  },
  "categories": [
