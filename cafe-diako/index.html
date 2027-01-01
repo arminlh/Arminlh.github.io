@@ -145,6 +145,52 @@ section.cat{margin-top:30px;scroll-margin-top:128px}
   background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
 .ig-card span{font-size:14px;font-weight:700;line-height:1.7}
 footer{margin-top:48px;text-align:center;color:var(--muted);font-size:13px;line-height:2.1}
+
+/* ---------- لاکچری و انیمیشن ---------- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero .logo{animation:fadeUp .9s .05s ease both}
+.hero h1{animation:fadeUp .9s .18s ease both}
+.hero .latin{animation:fadeUp .9s .3s ease both}
+.hero .tagline{animation:fadeUp .9s .42s ease both}
+.hero .info{animation:fadeUp .9s .54s ease both}
+h1 .amber{background:linear-gradient(100deg,#b97e2e,var(--amber2) 35%,#fff0d2 50%,var(--amber2) 65%,#b97e2e);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%,100%{background-position:110% 0}50%{background-position:-10% 0}}
+.steam{position:absolute;bottom:26px;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle,rgba(244,196,124,.85),transparent 70%);
+  animation:riseSteam 6s ease-in infinite;pointer-events:none}
+@keyframes riseSteam{0%{transform:translateY(0) scale(1);opacity:0}
+  18%{opacity:.75}100%{transform:translateY(-190px) translateX(16px) scale(2.6);opacity:0}}
+.marquee{overflow:hidden;direction:ltr;border-block:1px solid var(--line);
+  background:rgba(24,36,30,.55);padding:10px 0;white-space:nowrap}
+.marquee .track{display:inline-block;animation:marq 26s linear infinite;
+  letter-spacing:.34em;font-size:12px;font-weight:700;color:var(--amber)}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.in{opacity:1;transform:none}
+.item{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+.item:hover{transform:translateY(-4px);border-color:rgba(232,160,76,.5);
+  box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 1px rgba(232,160,76,.12)}
+.feat{transition:transform .3s ease}
+.feat:hover{transform:translateY(-5px) scale(1.015)}
+.feat::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 32%,rgba(255,240,210,.16) 50%,transparent 68%);
+  transform:translateX(120%);animation:sweep 4.6s ease-in-out infinite}
+@keyframes sweep{0%,55%{transform:translateX(120%)}88%,100%{transform:translateX(-120%)}}
+.chip:active{transform:scale(.96)}
+.ig-card{transition:transform .3s ease}.ig-card:hover{transform:translateY(-4px)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}}
+
+/* ---------- عکس آیتم ---------- */
+.item.has-img{padding:0;overflow:hidden}
+.item .photo{width:100%;height:158px;object-fit:cover;display:block;
+  border-bottom:1px solid var(--line)}
+.item.has-img .body{padding:15px 17px 16px}
+.item.has-img .badge{top:12px}
+.feat .fphoto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.feat>*{position:relative}
 footer .fname{color:var(--amber2);font-weight:800;font-size:17px}
 </style>
 </head>
@@ -168,6 +214,7 @@ footer .fname{color:var(--amber2);font-weight:800;font-size:17px}
   <p class="tagline" id="cafe-tagline"></p>
   <div class="info" id="cafe-info"></div>
 </header>
+<div class="marquee" aria-hidden="true"><span class="track" id="marquee"></span></div>
 
 <div class="wrap">
   <section class="featured" id="featured" hidden>
@@ -224,6 +271,8 @@ function renderInfo(){
   $("#cafe-info").innerHTML = bits.join("");
   $("#foot-info").textContent = [c.address, c.hours].filter(Boolean).join(" · ");
   $("#sample-note").style.display = DATA.sample ? "block" : "none";
+  const phrase = "LESS NOISE, MORE COFFEE ✦ DIACO CAFE ✦ MARAGHEH ✦ ";
+  $("#marquee").textContent = phrase.repeat(6);
 }
 
 function renderFeatured(){
@@ -233,7 +282,7 @@ function renderFeatured(){
   if (!feats.length) return;
   $("#featured").hidden = false;
   $("#feat-row").innerHTML = feats.map(it => `
-    <article class="feat"><span class="fb">${esc(it.badge)}</span>
+    <article class="feat reveal">${it.image ? `<img class="fphoto" src="${esc(it.image)}" alt="" loading="lazy" onerror="this.remove()">` : ""}<span class="fb">${esc(it.badge)}</span>
       <h3>${esc(it.name)}</h3><p>${esc(it.desc || "")}</p>
       <div class="price">${fa(it.price)} <small>${esc(cur)}</small></div></article>`).join("");
 }
@@ -243,7 +292,7 @@ function renderInstagram(){
   if (!posts.length) return;
   $("#ig-sec").hidden = false;
   $("#ig-grid").innerHTML = posts.map(p => `
-    <a class="ig-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+    <a class="ig-card reveal" href="${esc(p.url)}" target="_blank" rel="noopener">
       <span class="play">▶</span><span>${esc(p.title)}</span></a>`).join("");
 }
 
@@ -260,13 +309,18 @@ function renderChips(){
 
 function itemHTML(it, cur){
   const off = it.available === false;
-  return `<article class="item ${off?"off":""}">
+  const img = it.image
+    ? `<img class="photo" src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy" onerror="this.remove()">` : "";
+  return `<article class="item reveal ${off?"off":""} ${it.image?"has-img":""}">
+    ${img}
+    <div class="body">
     ${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ""}
     <div class="row"><h3>${esc(it.name)}</h3><span class="dots"></span>
       ${off ? `<span class="off-tag">ناموجود</span>`
             : `<span class="price">${fa(it.price)} <small>${esc(cur)}</small></span>`}
     </div>
     ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}
+    </div>
   </article>`;
 }
 
@@ -291,9 +345,31 @@ function renderMenu(){
 
 $("#q").addEventListener("input", renderMenu);
 
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es =>
+  es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),
+  {threshold:.12}) : null;
+function watchReveals(){
+  document.querySelectorAll(".reveal:not(.in)").forEach(el =>
+    io ? io.observe(el) : el.classList.add("in"));
+}
+const _renderMenu = renderMenu;
+renderMenu = function(){ _renderMenu(); watchReveals(); };
+
+(function steam(){
+  const hero = document.querySelector(".hero");
+  for (let i = 0; i < 9; i++){
+    const p = document.createElement("span");
+    p.className = "steam";
+    p.style.insetInlineStart = (8 + Math.random() * 84) + "%";
+    p.style.animationDelay = (Math.random() * 6) + "s";
+    p.style.animationDuration = (4.5 + Math.random() * 3.5) + "s";
+    hero.appendChild(p);
+  }
+})();
+
 fetch("menu.json?v=" + Date.now())
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; renderInfo(); renderFeatured(); renderChips(); renderMenu(); renderInstagram(); })
+  .then(d => { DATA = d; renderInfo(); renderFeatured(); renderChips(); renderMenu(); renderInstagram(); watchReveals(); })
   .catch(() => { $("#menu").innerHTML =
     '<p class="loading">منو بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کنید.</p>'; });
 </script>

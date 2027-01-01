@@ -44,6 +44,7 @@ USE_GITHUB = os.environ.get("USE_GITHUB", "1") == "1"  # در تست محلی 0 
 ACTIONS_MODE = os.environ.get("BOT_MODE") == "actions"
 STATE_FILE = os.environ.get("STATE_FILE", "")
 QR_CARD = os.environ.get("QR_CARD", "")
+IMAGES_DIR = os.environ.get("IMAGES_DIR", "")  # خالی یعنی کنار menu.json پوشه images
 
 FA_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 
@@ -292,11 +293,15 @@ def item_panel(chat_id, item_id):
         send(chat_id, "این آیتم دیگر وجود ندارد.")
         return main_panel(chat_id)
     state = "🟢 موجود" if it.get("available", True) else "🔴 ناموجود"
+    if it.get("image"):
+        state += "\n📸 عکس دارد"
     send(chat_id,
          f"<b>{it['name']}</b> ({cat['name']})\n{it.get('desc','')}\n"
          f"قیمت: <b>{fa_money(it['price'])} تومان</b>\nوضعیت: {state}",
          [[("💰 تغییر قیمت", f"price:{it['id']}"),
            ("🔴 ناموجود کن" if it.get("available", True) else "🟢 موجود کن", f"toggle:{it['id']}")],
+          [("📸 عکس آیتم", f"photo:{it['id']}")] +
+          ([("🚫 حذف عکس", f"delphoto:{it['id']}")] if it.get("image") else []),
           [("🗑 حذف آیتم", f"del:{it['id']}")],
           [("⬅️ بازگشت", f"cat:{cat['id']}"), ("🏠 پنل اصلی", "home")]])
 
@@ -371,6 +376,17 @@ def handle_callback(chat_id, data):
         STATE[_sk(chat_id)] = {"step": "set_price", "item": arg}
         return send(chat_id, "قیمت جدید را بفرست؛ به هزار تومان هم می‌توانی بگویی، مثلاً <b>۱۵۰</b>",
                     [[("❌ انصراف", "home")]])
+    if kind == "photo":
+        STATE[_sk(chat_id)] = {"step": "await_photo", "item": arg}
+        return send(chat_id, "عکس آیتم را همین‌جا بفرست 📸\nبهتر است افقی و روشن باشد؛ روی سایت بالای اسم آیتم می‌نشیند.",
+                    [[("❌ انصراف", f"item:{arg}")]])
+    if kind == "delphoto":
+        menu = STORE.load()
+        _, it = find_item(menu, arg)
+        if it:
+            it.pop("image", None)
+            return publish(chat_id, menu, f"منو: حذف عکس {it['name']}",
+                           f"عکس «{it['name']}» از سایت برداشته شد.")
     if kind == "del":
         menu = STORE.load()
         _, it = find_item(menu, arg)
@@ -385,6 +401,51 @@ def handle_callback(chat_id, data):
         STATE[_sk(chat_id)] = {"step": "add_name", "cat": arg}
         return send(chat_id, "اسم آیتم جدید را بفرست؛ مثلاً: اسپرسو ماکیاتو",
                     [[("❌ انصراف", "home")]])
+
+
+def download_photo(file_id, item_id):
+    """عکس را از تلگرام می‌گیرد و کنار منو ذخیره می‌کند؛ مسیر نسبی سایت را برمی‌گرداند."""
+    info = tg("getFile", file_id=file_id)
+    file_path = info["result"]["file_path"]
+    if BOT_TOKEN:
+        url = f"https://api.telegram.org/file/bot{BOT_TOKEN}/{file_path}"
+    else:
+        sys.path.insert(0, "/opt/muse/skills/custom-connector-setup/bin")
+        from dynamic_credentials import dynamic_credential_entry
+        entry = dynamic_credential_entry(TG_CREDENTIAL)
+        url = f"https://api.telegram.org/file/bot{entry['surrogate']}/{file_path}"
+    ext = os.path.splitext(file_path)[1].lower() or ".jpg"
+    if ext not in (".jpg", ".jpeg", ".png", ".webp"):
+        ext = ".jpg"
+    images_dir = IMAGES_DIR or os.path.join(os.path.dirname(os.path.abspath(LOCAL_MENU)), "images")
+    os.makedirs(images_dir, exist_ok=True)
+    dest = os.path.join(images_dir, f"{item_id}{ext}")
+    with urllib.request.urlopen(url, timeout=60) as r:
+        data = r.read()
+    with open(dest, "wb") as f:
+        f.write(data)
+    return f"images/{item_id}{ext}"
+
+
+def handle_photo(chat_id, photo_sizes):
+    st = STATE.get(_sk(chat_id))
+    if not st or st.get("step") != "await_photo":
+        return send(chat_id, "برای گذاشتن عکس، از پنل مدیریت آیتم را انتخاب کن و «📸 عکس آیتم» را بزن.",
+                    [[("🏠 پنل اصلی", "home")]])
+    item_id = st["item"]
+    STATE.pop(_sk(chat_id), None)
+    try:
+        rel = download_photo(photo_sizes[-1]["file_id"], item_id)
+    except Exception as e:  # noqa: BLE001
+        return send(chat_id, f"⚠️ عکس گرفته نشد: {e}\nدوباره بفرست.",
+                    [[("🏠 پنل اصلی", "home")]])
+    menu = STORE.load()
+    _, it = find_item(menu, item_id)
+    if it is None:
+        return send(chat_id, "این آیتم دیگر وجود ندارد.", [[("🏠 پنل اصلی", "home")]])
+    it["image"] = rel
+    return publish(chat_id, menu, f"منو: عکس {it['name']}",
+                   f"عکس «{it['name']}» روی سایت نشست 📸")
 
 
 def handle_text(chat_id, text):
@@ -476,6 +537,8 @@ def handle_update(upd):
             return publish(chat_id, menu, f"منو: افزودن {it['name']}",
                            f"«{it['name']}» با قیمت {fa_money(it['price'])} تومان اضافه شد.")
         return handle_callback(chat_id, data)
+    if msg.get("photo"):
+        return handle_photo(chat_id, msg["photo"])
     if msg.get("text"):
         return handle_text(chat_id, msg["text"])
 
