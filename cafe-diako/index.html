@@ -243,6 +243,16 @@ html{scroll-behavior:smooth}
   color:#1c1408;text-decoration:none;direction:ltr;
   background:linear-gradient(100deg,#b97e2e,var(--amber2) 55%,#fff0d2);box-shadow:0 10px 26px rgba(0,0,0,.4)}
 .order-cta a:active{transform:scale(.97)}
+
+.test-timer{margin-top:26px;text-align:center;padding:18px 16px 20px;border-radius:var(--radius);
+  border:1px dashed rgba(232,160,76,.7);background:rgba(24,36,30,.72)}
+.test-timer .tt-title{font-size:17px;font-weight:800;color:var(--amber2)}
+.test-timer .tt-date{color:var(--muted);font-size:13px;margin:4px 0 12px}
+.test-timer .tt-clock{direction:ltr;display:flex;justify-content:center;gap:10px}
+.test-timer .tt-box{min-width:72px;padding:10px 6px 8px;border-radius:14px;
+  background:linear-gradient(160deg,#24382c,#121c16);border:1px solid var(--line)}
+.test-timer .tt-num{font-size:30px;font-weight:800;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
+.test-timer .tt-lab{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -492,6 +502,27 @@ fetch("menu.json?v=" + Date.now())
 })
   .catch(() => { $("#menu").innerHTML =
     '<p class="loading">منو بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کنید.</p>'; });
+</script>
+
+<script>
+(function(){
+  var end = new Date("2027-01-02T21:00:00+03:30").getTime();
+  var fa = function(n){ return String(n).padStart(2,"0").replace(/\d/g,function(d){return "۰۱۲۳۴۵۶۷۸۹"[d];}); };
+  function tick(){
+    var diff = end - Date.now();
+    if (diff <= 0){
+      document.getElementById("tt-clock").innerHTML =
+        '<div class="tt-num" style="font-size:20px;color:var(--amber2)">مهلت تست به پایان رسید</div>';
+      return;
+    }
+    var s = Math.floor(diff/1000);
+    document.getElementById("tt-h").textContent = fa(Math.floor(s/3600));
+    document.getElementById("tt-m").textContent = fa(Math.floor(s%3600/60));
+    document.getElementById("tt-s").textContent = fa(s%60);
+    setTimeout(tick, 1000);
+  }
+  tick();
+})();
 </script>
 </body>
 </html>
