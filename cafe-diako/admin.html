@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مدیریت منوی کافه دیاکو</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#0d1512;--panel:#16211b;--panel2:#1b2921;--line:#2a3a30;
+  --amber:#e8a04c;--amber2:#f4c47c;--cream:#f3ead9;--muted:#a8b5ab;--red:#e06c5a;--green:#7fc97f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tahoma,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--cream);
+  min-height:100vh;padding:22px 16px 90px}
+.wrap{max-width:760px;margin:0 auto}
+.logo{width:92px;height:92px;margin:14px auto 10px;border-radius:50%;background:#050505;
+  border:2px solid #c7ccd2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.logo b{font-size:24px;color:#f2f4f6}.logo span{font-style:italic;color:#c7ccd2;font-size:13px}
+h1{text-align:center;font-size:23px}h1 .amber{color:var(--amber)}
+.sub{text-align:center;color:var(--muted);font-size:13px;margin:6px 0 22px;line-height:1.9}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input[type=text],input[type=password],input[type=number],textarea,select{
+  width:100%;background:#0f1913;border:1px solid var(--line);border-radius:12px;
+  color:var(--cream);padding:12px 14px;font:inherit;font-size:15px}
+input:focus,textarea:focus{outline:none;border-color:var(--amber)}
+button{font:inherit;cursor:pointer;border:none;border-radius:12px;padding:12px 18px;font-weight:700}
+.btn-main{background:linear-gradient(135deg,var(--amber2),var(--amber));color:#241505;width:100%;margin-top:18px;font-size:16px}
+.btn-ghost{background:var(--panel2);color:var(--cream);border:1px solid var(--line)}
+.btn-danger{background:transparent;color:var(--red);border:1px solid rgba(224,108,90,.45)}
+.btn-small{padding:8px 12px;font-size:13px}
+.err{color:var(--red);font-size:13px;margin-top:12px;text-align:center;min-height:18px}
+.cat-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.cat-head .icon{font-size:22px}.cat-head h2{font-size:18px;flex:1}
+.item{background:#101a13;border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.item.off{opacity:.55}
+.item .top{display:flex;gap:12px;align-items:flex-start}
+.thumb{width:74px;height:74px;border-radius:12px;object-fit:cover;background:#0a120d;
+  border:1px solid var(--line);flex:none}
+.thumb-empty{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--muted)}
+.fields{flex:1;display:grid;grid-template-columns:1fr 130px;gap:8px}
+.fields .full{grid-column:1/-1}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.row .sp{flex:1}
+.switch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer}
+.switch input{width:20px;height:20px;accent-color:var(--amber)}
+.savebar{position:fixed;inset-inline:0;bottom:0;background:rgba(13,21,18,.94);
+  border-top:1px solid var(--line);padding:14px 16px calc(14px + env(safe-area-inset-bottom));
+  display:flex;gap:10px;justify-content:center;backdrop-filter:blur(8px)}
+.savebar .inner{width:100%;max-width:760px;display:flex;gap:10px;align-items:center}
+.savebar button{flex:1}
+#dirty{color:var(--amber2);font-size:13px;white-space:nowrap}
+#toast{position:fixed;top:18px;inset-inline:0;display:none;justify-content:center;z-index:9}
+#toast span{background:var(--panel2);border:1px solid var(--amber);color:var(--cream);
+  padding:12px 22px;border-radius:999px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.hidden{display:none!important}
+.topbar{display:flex;gap:8px;align-items:center;margin-bottom:16px}
+.topbar .sp{flex:1}
+a{color:var(--amber2)}
+@media(max-width:560px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="toast"><span></span></div>
+<div class="wrap">
+
+  <section id="login-view">
+    <div class="logo"><b>دیاکو</b><span>Diaco</span></div>
+    <h1>مدیریت منوی <span class="amber">کافه دیاکو</span></h1>
+    <p class="sub">فقط مدیر کافه می‌تواند وارد شود.<br>یوزرنیم و پسورد (کلید امن گیت‌هاب) را وارد کن.</p>
+    <div class="card">
+      <label for="username">یوزرنیم</label>
+      <input type="text" id="username" autocomplete="username" dir="ltr" placeholder="diaco">
+      <label for="password">پسورد</label>
+      <input type="password" id="password" autocomplete="current-password" dir="ltr" placeholder="github_pat_...">
+      <button class="btn-main" id="login-btn">ورود به پنل مدیریت</button>
+      <p class="err" id="login-err"></p>
+    </div>
+    <p class="sub"><a href="./">← برگشت به منوی کافه</a></p>
+  </section>
+
+  <section id="panel-view" class="hidden">
+    <div class="topbar">
+      <h1 style="text-align:right">پنل مدیریت <span class="amber">دیاکو</span></h1>
+      <span class="sp"></span>
+      <a class="btn-ghost btn-small" href="./" target="_blank" style="text-decoration:none;border-radius:12px;padding:8px 12px">دیدن منو</a>
+      <button class="btn-ghost btn-small" id="logout-btn">خروج</button>
+    </div>
+
+    <div class="card">
+      <label class="switch" style="margin:0">
+        <input type="checkbox" id="sample-toggle">
+        برچسب «نسخه نمونه» روی سایت باشد (وقتی قیمت‌های واقعی کامل شد، خاموشش کن)
+      </label>
+    </div>
+
+    <div id="cats"></div>
+
+    <div class="card">
+      <h2 style="font-size:17px">➕ دسته‌ی جدید</h2>
+      <div class="fields" style="margin-top:12px">
+        <input type="text" id="new-cat-name" placeholder="نام دسته؛ مثلاً نوشیدنی‌های ویژه">
+        <input type="text" id="new-cat-icon" placeholder="آیکون؛ مثلاً 🍹">
+      </div>
+      <button class="btn-ghost" id="add-cat-btn" style="margin-top:12px">افزودن دسته</button>
+    </div>
+  </section>
+</div>
+
+<div class="savebar hidden" id="savebar">
+  <div class="inner">
+    <span id="dirty"></span>
+    <button class="btn-main" id="save-btn" style="margin:0">💾 ذخیره و انتشار روی سایت</button>
+  </div>
+</div>
+
+<script>
+const OWNER = "arminlh", REPO = "Arminlh.github.io", BRANCH = "main";
+const MENU_PATH = "cafe-diako/menu.json";
+const API = "https://api.github.com";
+const $ = s => document.querySelector(s);
+let token = localStorage.getItem("diaco_admin_token") || "";
+let menu = null, menuSha = null, dirty = false;
+
+function toast(msg){
+  const t = $("#toast"); t.querySelector("span").textContent = msg;
+  t.style.display = "flex"; setTimeout(() => t.style.display = "none", 3400);
+}
+function setDirty(v){
+  dirty = v;
+  $("#dirty").textContent = v ? "● تغییر ذخیره‌نشده" : "";
+}
+async function gh(path, opts = {}){
+  const r = await fetch(API + path, {
+    ...opts,
+    headers: { "Authorization": "Bearer " + token,
+               "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28",
+               ...(opts.headers || {}) }
+  });
+  if (!r.ok) throw new Error("GitHub " + r.status);
+  return r.status === 204 ? null : r.json();
+}
+const b64encode = str => btoa(String.fromCharCode(...new TextEncoder().encode(str)));
+function b64decode(b64){
+  const bin = atob(b64.replace(/\n/g, ""));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+const slug = (name, taken) => {
+  let base = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
+  let id = base, n = 2;
+  while (taken.has(id)) id = base + "-" + n++;
+  return id;
+};
+const allIds = () => new Set(menu.categories.flatMap(c => c.items.map(i => i.id)));
+const faPrice = n => Number(n || 0).toLocaleString("fa-IR");
+
+async function loadMenu(){
+  const f = await gh(`/repos/${OWNER}/${REPO}/contents/${MENU_PATH}?ref=${BRANCH}`);
+  menuSha = f.sha;
+  menu = JSON.parse(b64decode(f.content));
+}
+
+function render(){
+  $("#sample-toggle").checked = !!menu.sample;
+  const box = $("#cats"); box.innerHTML = "";
+  menu.categories.forEach((cat, ci) => {
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = `<div class="cat-head"><span class="icon">${cat.icon || "☕"}</span>
+      <h2></h2><button class="btn-danger btn-small" data-delcat>حذف دسته</button></div>`;
+    card.querySelector("h2").textContent = cat.name;
+    card.querySelector("[data-delcat]").onclick = () => {
+      if (!confirm(`دسته‌ی «${cat.name}» و همه‌ی آیتم‌هایش حذف شود؟`)) return;
+      menu.categories.splice(ci, 1); setDirty(true); render();
+    };
+    cat.items.forEach((it, ii) => card.appendChild(itemEl(cat, it, ii)));
+    const add = document.createElement("button");
+    add.className = "btn-ghost"; add.style.marginTop = "14px";
+    add.textContent = "➕ افزودن آیتم به این دسته";
+    add.onclick = () => {
+      cat.items.push({ id: slug("item", allIds()), name: "آیتم جدید", price: 100000,
+                       desc: "", badge: "", available: true });
+      setDirty(true); render();
+    };
+    card.appendChild(add);
+    box.appendChild(card);
+  });
+}
+
+function itemEl(cat, it, ii){
+  const el = document.createElement("div");
+  el.className = "item" + (it.available === false ? " off" : "");
+  const img = it.image
+    ? `<img class="thumb" src="${it.image.startsWith("http") ? it.image : it.image}" alt="">`
+    : `<div class="thumb thumb-empty">📷</div>`;
+  el.innerHTML = `
+    <div class="top">${img}
+      <div class="fields">
+        <input type="text" data-f="name" placeholder="نام آیتم">
+        <input type="number" data-f="price" placeholder="قیمت (تومان)" min="0" step="1000">
+        <input type="text" data-f="desc" class="full" placeholder="توضیح کوتاه">
+        <input type="text" data-f="badge" placeholder="برچسب؛ مثلاً ⭐ پیشنهاد دیاکو">
+        <span style="align-self:center;color:var(--muted);font-size:13px" data-fmt></span>
+      </div>
+    </div>
+    <div class="row">
+      <label class="switch"><input type="checkbox" data-f="available"> موجود است</label>
+      <span class="sp"></span>
+      <label class="btn-ghost btn-small" style="margin:0;cursor:pointer">📸 عکس
+        <input type="file" accept="image/*" class="hidden" data-photo></label>
+      ${it.image ? `<button class="btn-ghost btn-small" data-delphoto>حذف عکس</button>` : ""}
+      <button class="btn-danger btn-small" data-del>حذف آیتم</button>
+    </div>`;
+  const fmt = () => el.querySelector("[data-fmt]").textContent = faPrice(it.price) + " تومان";
+  el.querySelector('[data-f="name"]').value = it.name || "";
+  el.querySelector('[data-f="price"]').value = it.price || 0;
+  el.querySelector('[data-f="desc"]').value = it.desc || "";
+  el.querySelector('[data-f="badge"]').value = it.badge || "";
+  el.querySelector('[data-f="available"]').checked = it.available !== false;
+  fmt();
+  el.querySelectorAll("[data-f]").forEach(inp => {
+    inp.addEventListener("input", () => {
+      const f = inp.dataset.f;
+      if (f === "price") it.price = parseInt(inp.value || "0", 10);
+      else if (f === "available") { it.available = inp.checked; el.classList.toggle("off", !inp.checked); }
+      else it[f] = inp.value;
+      fmt(); setDirty(true);
+    });
+  });
+  el.querySelector("[data-del]").onclick = () => {
+    if (!confirm(`«${it.name}» حذف شود؟`)) return;
+    cat.items.splice(ii, 1); setDirty(true); render();
+  };
+  const delPhoto = el.querySelector("[data-delphoto]");
+  if (delPhoto) delPhoto.onclick = () => { delete it.image; setDirty(true); render(); };
+  el.querySelector("[data-photo]").addEventListener("change", async e => {
+    const file = e.target.files[0]; if (!file) return;
+    toast("در حال آپلود عکس…");
+    try {
+      const dataUrl = await resizeImage(file, 900);
+      const b64 = dataUrl.split(",")[1];
+      const path = `cafe-diako/images/${it.id}.jpg`;
+      let sha = null;
+      try { sha = (await gh(`/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`)).sha; } catch (_) {}
+      await gh(`/repos/${OWNER}/${REPO}/contents/${path}`, {
+        method: "PUT",
+        body: JSON.stringify({ message: `منو: عکس ${it.name}`, content: b64,
+                               branch: BRANCH, ...(sha ? { sha } : {}) })
+      });
+      it.image = `images/${it.id}.jpg`;
+      setDirty(true); render();
+      toast("عکس آپلود شد 📸 حالا «ذخیره و انتشار» را بزن");
+    } catch (err) { toast("⚠️ آپلود عکس نشد: " + err.message); }
+  });
+  return el;
+}
+
+function resizeImage(file, maxSide){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL("image/jpeg", 0.82));
+    };
+    img.onerror = reject;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+async function save(){
+  const btn = $("#save-btn"); btn.disabled = true; btn.textContent = "در حال ذخیره…";
+  try {
+    menu.sample = $("#sample-toggle").checked;
+    menu.categories.forEach(c => c.items.forEach(it => { if (!it.badge) delete it.badge; }));
+    const res = await gh(`/repos/${OWNER}/${REPO}/contents/${MENU_PATH}`, {
+      method: "PUT",
+      body: JSON.stringify({ message: "منو: ویرایش از پنل مدیریت سایت",
+        content: b64encode(JSON.stringify(menu, null, 2)), sha: menuSha, branch: BRANCH })
+    });
+    menuSha = res.content.sha;
+    setDirty(false);
+    toast("✅ ذخیره و منتشر شد؛ تا حدود یک دقیقه روی منو دیده می‌شود");
+  } catch (err) {
+    toast("⚠️ ذخیره نشد: " + err.message + " — صفحه را تازه کن و دوباره تلاش کن");
+  } finally {
+    btn.disabled = false; btn.textContent = "💾 ذخیره و انتشار روی سایت";
+  }
+}
+
+async function enterPanel(){
+  await loadMenu();
+  $("#login-view").classList.add("hidden");
+  $("#panel-view").classList.remove("hidden");
+  $("#savebar").classList.remove("hidden");
+  render(); setDirty(false);
+}
+
+$("#login-btn").onclick = async () => {
+  const user = $("#username").value.trim().toLowerCase();
+  const pass = $("#password").value.trim();
+  const err = $("#login-err"); err.textContent = "";
+  if (user !== "diaco") { err.textContent = "یوزرنیم درست نیست."; return; }
+  if (!pass) { err.textContent = "پسورد را وارد کن."; return; }
+  token = pass;
+  $("#login-btn").disabled = true;
+  try {
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions || !repo.permissions.push) throw new Error("no push");
+    localStorage.setItem("diaco_admin_token", token);
+    await enterPanel();
+    toast("خوش آمدی مدیر دیاکو ☕");
+  } catch (_) {
+    err.textContent = "پسورد درست نیست یا دسترسی ندارد. کلید گیت‌هاب را دوباره چک کن.";
+  } finally { $("#login-btn").disabled = false; }
+};
+$("#password").addEventListener("keydown", e => { if (e.key === "Enter") $("#login-btn").click(); });
+$("#logout-btn").onclick = () => {
+  if (dirty && !confirm("تغییر ذخیره‌نشده داری؛ خارج شوی؟")) return;
+  localStorage.removeItem("diaco_admin_token"); location.reload();
+};
+$("#save-btn").onclick = save;
+$("#sample-toggle").addEventListener("change", () => setDirty(true));
+$("#add-cat-btn").onclick = () => {
+  const name = $("#new-cat-name").value.trim();
+  if (!name) { toast("نام دسته را بنویس"); return; }
+  menu.categories.push({ id: slug(name, new Set(menu.categories.map(c => c.id))),
+    name, icon: $("#new-cat-icon").value.trim() || "☕", items: [] });
+  $("#new-cat-name").value = ""; $("#new-cat-icon").value = "";
+  setDirty(true); render();
+};
+window.addEventListener("beforeunload", e => { if (dirty) e.preventDefault(); });
+
+if (token) enterPanel().catch(() => { localStorage.removeItem("diaco_admin_token"); });
+</script>
+</body>
+</html>

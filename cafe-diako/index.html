@@ -369,7 +369,25 @@ renderMenu = function(){ _renderMenu(); watchReveals(); };
 
 fetch("menu.json?v=" + Date.now())
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(d => { DATA = d; renderInfo(); renderFeatured(); renderChips(); renderMenu(); renderInstagram(); watchReveals(); })
+  .then(d => { DATA = d; renderInfo(); renderFeatured(); renderChips(); renderMenu(); renderInstagram(); watchReveals();
+  fetch("photos.json").then(r => r.json()).then(ph => {
+    if (ph.wall){
+      const hero = document.querySelector(".hero");
+      hero.classList.add("has-wall");
+      hero.style.backgroundImage =
+        `linear-gradient(180deg,rgba(13,21,18,.72),rgba(13,21,18,.55) 45%,rgba(13,21,18,.94)),url(${ph.wall})`;
+      document.body.style.setProperty("--wall", `url(${ph.wall})`);
+      const st = document.createElement("style");
+      st.textContent = `body::before{background-image:linear-gradient(rgba(13,21,18,.55),rgba(13,21,18,.55)),url(${ph.wall})}`;
+      document.head.appendChild(st);
+    }
+    let changed = false;
+    DATA.categories.forEach(c => c.items.forEach(it => {
+      if (!it.image && ph.items && ph.items[it.id]){ it.image = ph.items[it.id]; changed = true; }
+    }));
+    if (changed){ renderFeatured(); renderMenu(); watchReveals(); }
+  }).catch(() => {});
+})
   .catch(() => { $("#menu").innerHTML =
     '<p class="loading">منو بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کنید.</p>'; });
 </script>
