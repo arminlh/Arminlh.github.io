@@ -9,275 +9,7 @@
     "tagline": "Less noise, more coffee — سر و صدای کمتر، قهوه‌ی بیشتر",
     "latin": "DIACO CAFE"
   },
-  "categories": [
-    {
-      "icon": "☕",
-      "id": "hot-coffee",
-      "items": [
-        {
-          "available": true,
-          "badge": "",
-          "desc": "تک‌شات عربیکا، کرمای غلیظ",
-          "id": "espresso",
-          "name": "اسپرسو",
-          "price": 95000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "دو شات اسپرسوی تازه",
-          "id": "double-espresso",
-          "name": "دبل اسپرسو",
-          "price": 125000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "اسپرسو و آب داغ، سبک و شفاف",
-          "id": "americano",
-          "name": "آمریکانو",
-          "price": 115000
-        },
-        {
-          "available": true,
-          "badge": "پرفروش",
-          "desc": "اسپرسو با شیر بخارداده و فوم لطیف",
-          "id": "latte",
-          "name": "کافه لاته",
-          "price": 145000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "فوم شیر غلیظ و پودر کاکائو",
-          "id": "cappuccino",
-          "name": "کاپوچینو",
-          "price": 145000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "اسپرسو، شکلات تلخ و شیر بخارداده",
-          "id": "mocha",
-          "name": "موکا",
-          "price": 165000
-        },
-        {
-          "available": true,
-          "badge": "پیشنهاد دیاکو",
-          "desc": "دم‌آوری سنتی روی شن داغ",
-          "id": "turkish",
-          "name": "قهوه ترک",
-          "price": 110000
-        }
-      ],
-      "name": "قهوه گرم"
-    },
-    {
-      "icon": "🧊",
-      "id": "cold-coffee",
-      "items": [
-        {
-          "available": true,
-          "badge": "",
-          "desc": "اسپرسوی دوبل روی یخ",
-          "id": "iced-americano",
-          "name": "آیس آمریکانو",
-          "price": 125000
-        },
-        {
-          "available": true,
-          "badge": "پرفروش",
-          "desc": "اسپرسو، شیر سرد و یخ",
-          "id": "iced-latte",
-          "name": "آیس لاته",
-          "price": 155000
-        },
-        {
-          "available": false,
-          "badge": "",
-          "desc": "۱۸ ساعت دم سرد، طعم شیرین طبیعی",
-          "id": "cold-brew",
-          "name": "کلد برو",
-          "price": 165000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "بستنی وانیلی و شات اسپرسوی داغ",
-          "id": "affogato",
-          "name": "آفوگاتو",
-          "price": 175000
-        }
-      ],
-      "name": "قهوه سرد"
-    },
-    {
-      "icon": "🍹",
-      "id": "cold-drinks",
-      "items": [
-        {
-          "available": true,
-          "badge": "",
-          "desc": "نعنای تازه، لیمو و سودا",
-          "id": "mojito",
-          "name": "موهیتو",
-          "price": 135000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "لیموترش تازه و نعنا",
-          "id": "lemonade",
-          "name": "لیموناد خانگی",
-          "price": 115000
-        },
-        {
-          "available": true,
-          "badge": "جدید",
-          "desc": "توت‌فرنگی، موز و ماست یونانی",
-          "id": "smoothie-berry",
-          "name": "اسموتی توت‌فرنگی",
-          "price": 175000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "بستنی شکلاتی و سس فاج",
-          "id": "milkshake-choco",
-          "name": "میلک‌شیک شکلات",
-          "price": 185000
-        }
-      ],
-      "name": "نوشیدنی سرد"
-    },
-    {
-      "icon": "🍵",
-      "id": "tea",
-      "items": [
-        {
-          "available": true,
-          "badge": "",
-          "desc": "چای ایرانی دم‌کشیده با هل",
-          "id": "black-tea",
-          "name": "چای سیاه",
-          "price": 75000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "ادویه‌های گرم و شیر",
-          "id": "masala",
-          "name": "چای ماسالا",
-          "price": 125000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "بابونه، به‌لیمو و گل‌گاوزبان",
-          "id": "herbal",
-          "name": "دمنوش آرامش",
-          "price": 105000
-        }
-      ],
-      "name": "چای و دمنوش"
-    },
-    {
-      "icon": "🍰",
-      "id": "dessert",
-      "items": [
-        {
-          "available": true,
-          "badge": "پرفروش",
-          "desc": "با سس توت‌فرنگی تازه",
-          "id": "cheesecake",
-          "name": "چیزکیک نیویورکی",
-          "price": 165000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "لایه‌های شکلات تلخ و گاناش",
-          "id": "choco-cake",
-          "name": "کیک شکلاتی",
-          "price": 145000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "ماسکارپونه و قهوه‌ی اسپرسو",
-          "id": "tiramisu",
-          "name": "تیرامیسو",
-          "price": 185000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "تازه و لایه‌لایه، پخت روز",
-          "id": "croissant",
-          "name": "کروسان کره‌ای",
-          "price": 95000
-        }
-      ],
-      "name": "کیک و دسر"
-    },
-    {
-      "icon": "🥐",
-      "id": "breakfast",
-      "items": [
-        {
-          "available": true,
-          "badge": "",
-          "desc": "تخم‌مرغ، سوسیس، لوبیا و نان تست",
-          "id": "english-breakfast",
-          "name": "صبحانه انگلیسی",
-          "price": 295000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "گوجه‌ی تازه و نان سنگک",
-          "id": "omelette",
-          "name": "املت ایرانی",
-          "price": 165000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "مرغ گریل، کاهو و سس سزار خانگی",
-          "id": "caesar-salad",
-          "name": "سالاد سزار",
-          "price": 265000
-        },
-        {
-          "available": true,
-          "badge": "",
-          "desc": "مرغ، ژامبون، تخم‌مرغ و سیب‌زمینی",
-          "id": "club-sandwich",
-          "name": "کلاب ساندویچ",
-          "price": 275000
-        },
-        {
-          "id": "pizza",
-          "name": "پیتزا مخصوص دیاکو",
-          "desc": "خمیر تازه و پنیر کش‌دار، پخت روز",
-          "price": 385000,
-          "available": true,
-          "badge": "پیشنهاد دیاکو"
-        },
-        {
-          "id": "pasta-alfredo",
-          "name": "پاستا آلفردو",
-          "desc": "سس خامه‌ای، مرغ گریل و پارمزان",
-          "price": 345000,
-          "available": true,
-          "badge": ""
-        }
-      ],
-      "name": "صبحانه و غذا"
-    }
-  ],
-  "sample": true,
+  "sample": false,
   "instagram_posts": [
     {
       "title": "فضای کافه؛ نور گرم و دکور صنعتی",
@@ -294,6 +26,565 @@
     {
       "title": "حال‌وهوای دیاکو",
       "url": "https://www.instagram.com/reel/DNkmFgwNKWF/"
+    }
+  ],
+  "categories": [
+    {
+      "id": "hot-coffee",
+      "name": "قهوه گرم",
+      "icon": "☕",
+      "items": [
+        {
+          "id": "espresso",
+          "name": "اسپرسو روبوستا",
+          "price": 120000,
+          "desc": "سینگل ۱۲۰ — دبل ۱۴۰ هزار تومان",
+          "available": true
+        },
+        {
+          "id": "espresso-romano",
+          "name": "اسپرسو رومانو",
+          "price": 170000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "americano",
+          "name": "آمریکانو",
+          "price": 150000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "macchiato-caramel",
+          "name": "ماکیاتو کارامل",
+          "price": 220000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "macchiato",
+          "name": "ماکیاتو",
+          "price": 220000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "latte",
+          "name": "لاته",
+          "price": 220000,
+          "desc": "",
+          "available": true,
+          "badge": "⭐ پیشنهاد دیاکو"
+        },
+        {
+          "id": "cappuccino",
+          "name": "کاپوچینو",
+          "price": 195000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "mocha",
+          "name": "موکا",
+          "price": 215000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "brewed-coffee",
+      "name": "قهوه دمی",
+      "icon": "🫖",
+      "items": [
+        {
+          "id": "turkish",
+          "name": "قهوه ترک",
+          "price": 130000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "greek-coffee",
+          "name": "قهوه یونانی",
+          "price": 160000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "cold-coffee",
+      "name": "قهوه سرد",
+      "icon": "🧊",
+      "items": [
+        {
+          "id": "iced-americano",
+          "name": "آیس آمریکانو",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "iced-latte",
+          "name": "آیس لاته",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "iced-mocha",
+          "name": "آیس موکا",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "iced-hazelnut",
+          "name": "آیس فندق",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "iced-caramel",
+          "name": "آیس کارامل",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "coke-espresso",
+          "name": "کوک اسپرسو",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "hype-espresso",
+          "name": "هایپ اسپرسو",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "affogato",
+          "name": "آفوگاتو",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "mocktail",
+      "name": "ماکتل",
+      "icon": "🍹",
+      "items": [
+        {
+          "id": "lemonade",
+          "name": "لیموناد",
+          "price": 250000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "mojito",
+          "name": "موهیتو",
+          "price": 250000,
+          "desc": "",
+          "available": true,
+          "badge": "⭐ پیشنهاد دیاکو"
+        },
+        {
+          "id": "hype-hawaii",
+          "name": "هایپ هاوایی",
+          "price": 330000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "polar-water",
+          "name": "آب قطبی",
+          "price": 350000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "desert-sunset",
+          "name": "غروب صحرا",
+          "price": 0,
+          "desc": "",
+          "available": false
+        },
+        {
+          "id": "tropical-sting",
+          "name": "نیش استوایی",
+          "price": 0,
+          "desc": "",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "shake",
+      "name": "شیک",
+      "icon": "🥤",
+      "items": [
+        {
+          "id": "milkshake-choco",
+          "name": "شیک شکلات",
+          "price": 295000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "shake-vanilla",
+          "name": "شیک وانیل",
+          "price": 295000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "shake-nutella",
+          "name": "شیک نوتلا",
+          "price": 330000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "shake-banana-nutella",
+          "name": "شیک موز نوتلا",
+          "price": 350000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "shake-banana",
+          "name": "شیک موز",
+          "price": 320000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "smoothie-berry",
+          "name": "شیک شاتوت",
+          "price": 280000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "tea",
+      "name": "چای و دمنوش",
+      "icon": "🍵",
+      "items": [
+        {
+          "id": "french-press",
+          "name": "فرنچ پرس",
+          "price": 180000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "french-press-large",
+          "name": "فرنچ پرس بزرگ",
+          "price": 200000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "saffron-tea",
+          "name": "چای زعفران تک‌نفره",
+          "price": 100000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "sour-tea",
+          "name": "چای ترش",
+          "price": 180000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "calm-tea",
+          "name": "دمنوش آرامش",
+          "price": 220000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "black-tea",
+          "name": "چای لیوانی",
+          "price": 70000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "hot-drinks",
+      "name": "نوشیدنی گرم",
+      "icon": "🍫",
+      "items": [
+        {
+          "id": "hot-chocolate",
+          "name": "هات چاکلت",
+          "price": 200000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "white-chocolate",
+          "name": "وایت چاکلت",
+          "price": 175000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "masala",
+          "name": "چای ماسالا",
+          "price": 185000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "cocoa-milk",
+          "name": "شیر کاکائو",
+          "price": 170000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "name": "دسر",
+      "icon": "🍰",
+      "items": [
+        {
+          "id": "dessert-mocha",
+          "name": "دسر موکا",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "cheesecake",
+          "name": "چیزکیک",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "tiramisu",
+          "name": "تیرامیسو",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        },
+        {
+          "id": "snickers",
+          "name": "اسنیکرز",
+          "price": 0,
+          "desc": "قیمت به‌زودی اعلام می‌شود",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "burger",
+      "name": "برگر",
+      "icon": "🍔",
+      "items": [
+        {
+          "id": "classic-burger",
+          "name": "برگر کلاسیک",
+          "price": 230000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "cheeseburger",
+          "name": "چیزبرگر",
+          "price": 295000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "hotdog",
+          "name": "هات‌داگ",
+          "price": 250000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "hotdog-special",
+          "name": "هات‌داگ ویژه",
+          "price": 280000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "pizza",
+      "name": "پیتزا",
+      "icon": "🍕",
+      "items": [
+        {
+          "id": "pizza",
+          "name": "پیتزا مخلوط",
+          "price": 525000,
+          "desc": "",
+          "available": true,
+          "badge": "⭐ پیشنهاد دیاکو"
+        },
+        {
+          "id": "pizza-chicken",
+          "name": "پیتزا چیکن",
+          "price": 625000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "pizza-pepperoni",
+          "name": "پیتزا پپرونی",
+          "price": 595000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "pizza-roastbeef",
+          "name": "پیتزا رست بیف",
+          "price": 0,
+          "desc": "",
+          "available": false
+        }
+      ]
+    },
+    {
+      "id": "pasta",
+      "name": "پاستا",
+      "icon": "🍝",
+      "items": [
+        {
+          "id": "pasta-alfredo",
+          "name": "پنه آلفردو",
+          "price": 595000,
+          "desc": "",
+          "available": true,
+          "badge": "⭐ پیشنهاد دیاکو"
+        },
+        {
+          "id": "pasta-oven",
+          "name": "پاستا تنوری",
+          "price": 625000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "fries",
+      "name": "سیب‌زمینی",
+      "icon": "🍟",
+      "items": [
+        {
+          "id": "fries-plain",
+          "name": "سیب‌زمینی ساده",
+          "price": 270000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "fries-cheese",
+          "name": "سیب‌زمینی پنیری",
+          "price": 310000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "fries-mushroom-cheese",
+          "name": "سیب‌زمینی قارچ و پنیر",
+          "price": 330000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "fries-special",
+          "name": "سیب‌زمینی ویژه",
+          "price": 275000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "mushroom-sauce",
+          "name": "سس قارچ",
+          "price": 520000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "fried-egg",
+      "name": "نیمرو",
+      "icon": "🍳",
+      "items": [
+        {
+          "id": "fried-egg",
+          "name": "نیمرو",
+          "price": 210000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "fried-egg-mushroom",
+          "name": "نیمرو قارچ",
+          "price": 230000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "fried-egg-sausage",
+          "name": "نیمرو سوسیس قارچ",
+          "price": 250000,
+          "desc": "",
+          "available": true
+        }
+      ]
+    },
+    {
+      "id": "omelette-cat",
+      "name": "املت",
+      "icon": "🥘",
+      "items": [
+        {
+          "id": "omelette",
+          "name": "املت گوجه",
+          "price": 250000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "omelette-sausage",
+          "name": "املت سوسیس قارچ",
+          "price": 295000,
+          "desc": "",
+          "available": true
+        },
+        {
+          "id": "omelette-mushroom",
+          "name": "املت قارچ",
+          "price": 275000,
+          "desc": "",
+          "available": true
+        }
+      ]
     }
   ]
 }
