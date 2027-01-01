@@ -135,6 +135,25 @@ section.cat{margin-top:30px;scroll-margin-top:128px}
 .empty{display:none;text-align:center;color:var(--muted);padding:56px 0;font-size:15px}
 .loading{text-align:center;color:var(--muted);padding:64px 0}
 
+/* ---------- حرف‌های مشتری‌ها ---------- */
+.rev-sec{margin-top:44px}
+.rev-row{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;
+  scroll-snap-type:x mandatory}
+.rev-row::-webkit-scrollbar{display:none}
+.rev-card{flex:0 0 248px;scroll-snap-align:start;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--radius);padding:18px;
+  display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
+.rev-card::before{content:"”";position:absolute;top:-14px;inset-inline-end:12px;
+  font-size:74px;color:rgba(232,160,76,.16);font-family:Georgia,serif}
+.rev-card .stars{color:var(--amber);letter-spacing:3px;font-size:14px}
+.rev-card p{font-size:15px;line-height:1.95;flex:1}
+.rev-who{display:flex;align-items:center;gap:10px}
+.rev-who img{width:44px;height:44px;border-radius:50%;object-fit:cover;
+  border:2px solid rgba(232,160,76,.55)}
+.rev-who .u{direction:ltr;font-size:13px;font-weight:700;color:var(--amber2)}
+.rev-who .via{font-size:11px;color:var(--muted)}
+.rev-src{text-align:center;color:var(--muted);font-size:12px;margin-top:2px}
+
 /* ---------- از پیج دیاکو ---------- */
 .ig-sec{margin-top:44px}
 .ig-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
@@ -246,6 +265,12 @@ footer .fname{color:var(--amber2);font-weight:800;font-size:17px}
   <p class="sample-note" id="sample-note">این نسخه‌ی نمونه است و قیمت‌ها پس از تأیید مدیریت به‌روز می‌شوند.</p>
   <main id="menu"><p class="loading">در حال بارگذاری منو…</p></main>
   <p class="empty" id="empty">چیزی با این اسم در منو پیدا نشد ☕</p>
+
+  <section class="rev-sec" id="rev-sec" hidden>
+    <h2 class="sec-title">💬 حرف‌های مشتری‌ها</h2>
+    <div class="rev-row" id="rev-row"></div>
+    <p class="rev-src">از کامنت‌های پیج اینستاگرام دیاکو</p>
+  </section>
 
   <section class="ig-sec" id="ig-sec" hidden>
     <h2 class="sec-title">📸 از پیج دیاکو</h2>
@@ -399,6 +424,18 @@ fetch("menu.json?v=" + Date.now())
       if (ph.poster) v.poster = ph.poster;
       v.src = ph.video;
       v.play().catch(() => {});
+    }
+    if (ph.reviews && ph.reviews.length){
+      $("#rev-sec").hidden = false;
+      $("#rev-row").innerHTML = ph.reviews.map(r => `
+        <article class="rev-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>${esc(r.text)}</p>
+          <div class="rev-who">
+            <img src="${r.avatar}" alt="" loading="lazy">
+            <div><div class="u">@${esc(r.user)}</div><div class="via">مشتری دیاکو</div></div>
+          </div>
+        </article>`).join("");
     }
     let changed = false;
     DATA.categories.forEach(c => c.items.forEach(it => {
