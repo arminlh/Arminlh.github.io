@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1512">
+<title>منوی کافه دیاکو | DIACO CAFE</title>
+<meta name="description" content="منوی دیجیتال کافه دیاکو مراغه؛ قهوه، نوشیدنی، کیک، صبحانه و غذا با قیمت روز">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* تم از روی پیج @diaco__cafe: دکور مدرن‌صنعتی، دیوار بتنی، چوب،
+   نور آویز گرم نارنجی، گیاه و ته‌رنگ سبز تیره */
+:root{
+  --bg:#0e1512; --bg2:#131e19; --card:#18241e; --card2:#1d2c24;
+  --amber:#e8a04c; --amber2:#f4c47c; --glow:rgba(232,160,76,.35);
+  --cream:#f2ead9; --muted:#a9b3a4; --wood:#8a5a33;
+  --line:rgba(232,160,76,.20); --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);
+  font-family:"Vazirmatn",Tahoma,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+.wrap{position:relative;z-index:1;max-width:780px;margin:0 auto;padding:0 16px 52px}
+
+/* ---------- hero: چراغ‌های آویز کافه ---------- */
+.hero{position:relative;overflow:hidden;text-align:center;padding:0 20px 40px;
+  background:
+    radial-gradient(620px 340px at 50% -40px,rgba(232,160,76,.20),transparent 65%),
+    radial-gradient(480px 300px at 85% 30%,rgba(64,110,80,.25),transparent 70%),
+    linear-gradient(180deg,#16221b,var(--bg))}
+.latin-bg{position:absolute;top:118px;inset-inline:0;text-align:center;direction:ltr;
+  font-weight:900;font-size:clamp(52px,15vw,110px);letter-spacing:.14em;line-height:1;
+  color:transparent;-webkit-text-stroke:1px rgba(232,160,76,.16);user-select:none}
+.lamps{display:flex;justify-content:center;gap:clamp(38px,12vw,96px);height:150px}
+.lamp{display:flex;flex-direction:column;align-items:center;transform-origin:top center;
+  animation:sway 7s ease-in-out infinite alternate}
+.lamp:nth-child(2){animation-delay:-2.4s}.lamp:nth-child(3){animation-delay:-4.8s}
+@keyframes sway{from{transform:rotate(1.6deg)}to{transform:rotate(-1.6deg)}}
+.lamp .cord{width:2px;background:linear-gradient(#000,#3a2c1c)}
+.lamp:nth-child(1) .cord{height:64px}.lamp:nth-child(2) .cord{height:96px}.lamp:nth-child(3) .cord{height:52px}
+.lamp .shade{width:52px;height:30px;background:linear-gradient(180deg,#2b2b2b,#111);
+  clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);border-bottom:2px solid var(--amber)}
+.lamp .bulb{width:15px;height:15px;margin-top:-6px;border-radius:50%;
+  background:radial-gradient(circle,#fff3d6,#f4c47c 55%,rgba(232,160,76,0) 78%);
+  box-shadow:0 0 26px 12px var(--glow),0 26px 60px 22px rgba(232,160,76,.14)}
+.hero>*{position:relative}
+.logo{width:104px;height:104px;margin:6px auto 14px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--amber);display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 32%,#274034,#101a15 74%);
+  box-shadow:0 0 0 7px rgba(232,160,76,.10),0 18px 40px rgba(0,0,0,.55);
+  font-size:50px;font-weight:900;color:var(--amber2)}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+h1{margin:0;font-size:clamp(38px,10vw,54px);font-weight:900;letter-spacing:-.5px}
+h1 .amber{color:var(--amber2)}
+.latin{margin-top:4px;direction:ltr;letter-spacing:.42em;font-size:13px;font-weight:700;color:var(--amber)}
+.tagline{margin:12px auto 0;max-width:440px;color:var(--muted);font-size:15px;font-weight:300;line-height:1.9}
+.info{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.info span,.info a{font-size:13px;border:1px solid var(--line);
+  background:rgba(24,36,30,.8);padding:8px 15px;border-radius:999px}
+.info a.ig{border:0;color:#fff;font-weight:700;
+  background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+
+/* ---------- پیشنهاد دیاکو ---------- */
+.featured{margin-top:26px}
+.sec-title{display:flex;align-items:center;gap:12px;margin:0 0 14px;font-size:19px;font-weight:800}
+.sec-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.feat-row{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:none}
+.feat-row::-webkit-scrollbar{display:none}
+.feat{flex:0 0 212px;border-radius:var(--radius);padding:18px;position:relative;overflow:hidden;
+  background:linear-gradient(155deg,#2a3d2f,#16221b 70%);border:1px solid var(--line)}
+.feat::after{content:"☕";position:absolute;inset-inline-end:-8px;bottom:-16px;
+  font-size:74px;opacity:.13;transform:rotate(-14deg)}
+.feat .fb{display:inline-block;font-size:11px;font-weight:800;color:#1c130a;
+  background:linear-gradient(135deg,var(--amber2),var(--amber));padding:3px 10px;border-radius:999px}
+.feat h3{margin:12px 0 4px;font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:13px;font-weight:300;line-height:1.8;min-height:42px}
+.feat .price{margin-top:10px;color:var(--amber2);font-weight:800;font-size:17px}
+
+/* ---------- جست‌وجو و دسته‌ها ---------- */
+.tools{position:sticky;top:0;z-index:20;padding:14px 0 10px;
+  background:linear-gradient(180deg,var(--bg) 84%,transparent)}
+.search{display:flex;align-items:center;gap:9px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:12px 15px}
+.search input{flex:1;background:none;border:0;outline:0;color:var(--cream);
+  font:inherit;font-size:15px}
+.search input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;cursor:pointer;font:inherit;font-size:14px;font-weight:500;
+  color:var(--muted);background:var(--card);border:1px solid var(--line);
+  padding:8px 16px;border-radius:999px;transition:.2s}
+.chip.on{color:#1c130a;background:linear-gradient(135deg,var(--amber2),var(--amber));
+  border-color:transparent;font-weight:800}
+
+.sample-note{display:none;margin:14px 0 0;text-align:center;font-size:13px;
+  color:var(--amber2);border:1px dashed var(--line);border-radius:12px;padding:9px}
+section.cat{margin-top:30px;scroll-margin-top:128px}
+.cat-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.cat-head .ic{width:44px;height:44px;flex:none;display:grid;place-items:center;
+  font-size:21px;border-radius:13px;border:1px solid var(--line);
+  background:linear-gradient(145deg,var(--card2),var(--card))}
+.cat-head h2{margin:0;font-size:21px;font-weight:800}
+.cat-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.grid{display:grid;grid-template-columns:1fr;gap:11px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.item{position:relative;background:linear-gradient(150deg,var(--card2),var(--card));
+  border:1px solid rgba(242,234,217,.07);border-radius:var(--radius);padding:16px 17px;
+  animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.item .row{display:flex;align-items:baseline;gap:10px}
+.item h3{margin:0;font-size:16.5px;font-weight:700}
+.item .dots{flex:1;border-bottom:2px dotted rgba(232,160,76,.35);transform:translateY(-4px)}
+.price{flex:none;color:var(--amber2);font-weight:800;font-size:16px;white-space:nowrap}
+.price small{font-weight:400;font-size:11.5px;color:var(--muted)}
+.desc{margin:6px 0 0;color:var(--muted);font-size:13.5px;font-weight:300;line-height:1.75}
+.badge{position:absolute;top:-9px;inset-inline-start:14px;font-size:11px;font-weight:800;
+  color:#1c130a;background:linear-gradient(135deg,var(--amber2),var(--amber));
+  padding:2.5px 10px;border-radius:999px}
+.item.off{opacity:.45}.item.off .price{color:var(--muted)}
+.off-tag{font-size:12px;font-weight:700;color:#e08a7a}
+.empty{display:none;text-align:center;color:var(--muted);padding:56px 0;font-size:15px}
+.loading{text-align:center;color:var(--muted);padding:64px 0}
+
+/* ---------- از پیج دیاکو ---------- */
+.ig-sec{margin-top:44px}
+.ig-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.ig-card{position:relative;border-radius:var(--radius);overflow:hidden;min-height:132px;
+  display:flex;align-items:flex-end;padding:15px;border:1px solid var(--line);
+  background:linear-gradient(160deg,#24382c,#121c16 75%)}
+.ig-card:nth-child(2){background:linear-gradient(160deg,#3a2a18,#171208 75%)}
+.ig-card:nth-child(3){background:linear-gradient(160deg,#1e2e26,#0d1512 75%)}
+.ig-card:nth-child(4){background:linear-gradient(160deg,#33241f,#150f0c 75%)}
+.ig-card .play{position:absolute;top:13px;inset-inline-start:13px;width:34px;height:34px;
+  border-radius:50%;display:grid;place-items:center;color:#fff;font-size:13px;
+  background:linear-gradient(45deg,#f09433,#dc2743,#bc1888)}
+.ig-card span{font-size:14px;font-weight:700;line-height:1.7}
+footer{margin-top:48px;text-align:center;color:var(--muted);font-size:13px;line-height:2.1}
+footer .fname{color:var(--amber2);font-weight:800;font-size:17px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="latin-bg" aria-hidden="true">DIACO</div>
+  <div class="lamps" aria-hidden="true">
+    <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="bulb"></div></div>
+    <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="bulb"></div></div>
+    <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="bulb"></div></div>
+  </div>
+  <div class="logo" id="logo" aria-hidden="true">د</div>
+  <h1 id="cafe-name">کافه <span class="amber">دیاکو</span></h1>
+  <div class="latin" id="cafe-latin">DIACO CAFE</div>
+  <p class="tagline" id="cafe-tagline"></p>
+  <div class="info" id="cafe-info"></div>
+</header>
+
+<div class="wrap">
+  <section class="featured" id="featured" hidden>
+    <h2 class="sec-title">⭐ پیشنهاد دیاکو</h2>
+    <div class="feat-row" id="feat-row"></div>
+  </section>
+
+  <div class="tools">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e8a04c" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="q" type="search" placeholder="جست‌وجو در منو؛ مثلاً لاته…" autocomplete="off">
+    </label>
+    <nav class="chips" id="chips" aria-label="دسته‌بندی منو"></nav>
+  </div>
+
+  <p class="sample-note" id="sample-note">این نسخه‌ی نمونه است و قیمت‌ها پس از تأیید مدیریت به‌روز می‌شوند.</p>
+  <main id="menu"><p class="loading">در حال بارگذاری منو…</p></main>
+  <p class="empty" id="empty">چیزی با این اسم در منو پیدا نشد ☕</p>
+
+  <section class="ig-sec" id="ig-sec" hidden>
+    <h2 class="sec-title">📸 از پیج دیاکو</h2>
+    <div class="ig-grid" id="ig-grid"></div>
+  </section>
+
+  <footer>
+    <div class="fname" id="foot-name">کافه دیاکو</div>
+    <div id="foot-info"></div>
+    <div>نوش جان ☕</div>
+  </footer>
+</div>
+
+<script>
+const fa = n => Number(n).toLocaleString("fa-IR");
+const $ = s => document.querySelector(s);
+let DATA = null, activeCat = "all";
+const esc = s => String(s ?? "").replace(/[&<>"']/g,
+  c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderInfo(){
+  const c = DATA.cafe || {};
+  document.title = "منوی " + (c.name || "کافه") + (c.latin ? " | " + c.latin : "");
+  $("#cafe-tagline").textContent = c.tagline || "";
+  $("#cafe-latin").textContent = c.latin || "";
+  $("#foot-name").textContent = c.name || "";
+  if (c.logo) $("#logo").innerHTML = `<img src="${esc(c.logo)}" alt="${esc(c.name)}">`;
+  const bits = [];
+  if (c.hours) bits.push(`<span>🕗 ${esc(c.hours)}</span>`);
+  if (c.address) bits.push(`<span>📍 ${esc(c.address)}</span>`);
+  if (c.phone) bits.push(`<a href="tel:${esc(c.phone)}">📞 ${esc(c.phone)}</a>`);
+  if (c.instagram){
+    const h = c.instagram.replace(/^@/,"");
+    bits.push(`<a class="ig" href="https://instagram.com/${esc(h)}" target="_blank" rel="noopener">📸 @${esc(h)}</a>`);
+  }
+  $("#cafe-info").innerHTML = bits.join("");
+  $("#foot-info").textContent = [c.address, c.hours].filter(Boolean).join(" · ");
+  $("#sample-note").style.display = DATA.sample ? "block" : "none";
+}
+
+function renderFeatured(){
+  const cur = (DATA.cafe && DATA.cafe.currency) || "تومان";
+  const feats = DATA.categories.flatMap(c => c.items)
+    .filter(it => it.badge && it.available !== false);
+  if (!feats.length) return;
+  $("#featured").hidden = false;
+  $("#feat-row").innerHTML = feats.map(it => `
+    <article class="feat"><span class="fb">${esc(it.badge)}</span>
+      <h3>${esc(it.name)}</h3><p>${esc(it.desc || "")}</p>
+      <div class="price">${fa(it.price)} <small>${esc(cur)}</small></div></article>`).join("");
+}
+
+function renderInstagram(){
+  const posts = DATA.instagram_posts || [];
+  if (!posts.length) return;
+  $("#ig-sec").hidden = false;
+  $("#ig-grid").innerHTML = posts.map(p => `
+    <a class="ig-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <span class="play">▶</span><span>${esc(p.title)}</span></a>`).join("");
+}
+
+function renderChips(){
+  const chips = [{id:"all",name:"همه",icon:"✦"}, ...DATA.categories];
+  $("#chips").innerHTML = chips.map(c =>
+    `<button class="chip ${c.id===activeCat?"on":""}" data-cat="${esc(c.id)}">${esc(c.icon||"")} ${esc(c.name)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    activeCat = b.dataset.cat; renderChips(); renderMenu();
+    if (activeCat !== "all")
+      document.getElementById("cat-"+activeCat)?.scrollIntoView({behavior:"smooth"});
+  });
+}
+
+function itemHTML(it, cur){
+  const off = it.available === false;
+  return `<article class="item ${off?"off":""}">
+    ${it.badge ? `<span class="badge">${esc(it.badge)}</span>` : ""}
+    <div class="row"><h3>${esc(it.name)}</h3><span class="dots"></span>
+      ${off ? `<span class="off-tag">ناموجود</span>`
+            : `<span class="price">${fa(it.price)} <small>${esc(cur)}</small></span>`}
+    </div>
+    ${it.desc ? `<p class="desc">${esc(it.desc)}</p>` : ""}
+  </article>`;
+}
+
+function renderMenu(){
+  const q = $("#q").value.trim();
+  const cur = (DATA.cafe && DATA.cafe.currency) || "تومان";
+  let html = "", shown = 0;
+  for (const cat of DATA.categories){
+    if (activeCat !== "all" && cat.id !== activeCat && !q) continue;
+    const items = cat.items.filter(it =>
+      !q || it.name.includes(q) || (it.desc || "").includes(q));
+    if (!items.length) continue;
+    shown += items.length;
+    html += `<section class="cat" id="cat-${esc(cat.id)}">
+      <div class="cat-head"><span class="ic">${esc(cat.icon||"☕")}</span>
+      <h2>${esc(cat.name)}</h2><span class="rule"></span></div>
+      <div class="grid">${items.map(it => itemHTML(it, cur)).join("")}</div></section>`;
+  }
+  $("#menu").innerHTML = html;
+  $("#empty").style.display = shown ? "none" : "block";
+}
+
+$("#q").addEventListener("input", renderMenu);
+
+fetch("menu.json?v=" + Date.now())
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { DATA = d; renderInfo(); renderFeatured(); renderChips(); renderMenu(); renderInstagram(); })
+  .catch(() => { $("#menu").innerHTML =
+    '<p class="loading">منو بارگذاری نشد؛ اینترنت را بررسی و صفحه را تازه کنید.</p>'; });
+</script>
+</body>
+</html>

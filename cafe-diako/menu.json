@@ -1,0 +1,299 @@
+{
+ "cafe": {
+  "address": "مراغه",
+  "currency": "تومان",
+  "hours": "",
+  "instagram": "@diaco__cafe",
+  "name": "کافه دیاکو",
+  "phone": "",
+  "tagline": "قهوه‌ی تازه در قلب مراغه؛ جایی برای مکث، گپ و طعم خوب",
+  "latin": "DIACO CAFE"
+ },
+ "categories": [
+  {
+   "icon": "☕",
+   "id": "hot-coffee",
+   "items": [
+    {
+     "available": true,
+     "badge": "",
+     "desc": "تک‌شات عربیکا، کرمای غلیظ",
+     "id": "espresso",
+     "name": "اسپرسو",
+     "price": 95000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "دو شات اسپرسوی تازه",
+     "id": "double-espresso",
+     "name": "دبل اسپرسو",
+     "price": 125000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "اسپرسو و آب داغ، سبک و شفاف",
+     "id": "americano",
+     "name": "آمریکانو",
+     "price": 115000
+    },
+    {
+     "available": true,
+     "badge": "پرفروش",
+     "desc": "اسپرسو با شیر بخارداده و فوم لطیف",
+     "id": "latte",
+     "name": "کافه لاته",
+     "price": 145000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "فوم شیر غلیظ و پودر کاکائو",
+     "id": "cappuccino",
+     "name": "کاپوچینو",
+     "price": 145000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "اسپرسو، شکلات تلخ و شیر بخارداده",
+     "id": "mocha",
+     "name": "موکا",
+     "price": 165000
+    },
+    {
+     "available": true,
+     "badge": "پیشنهاد دیاکو",
+     "desc": "دم‌آوری سنتی روی شن داغ",
+     "id": "turkish",
+     "name": "قهوه ترک",
+     "price": 110000
+    }
+   ],
+   "name": "قهوه گرم"
+  },
+  {
+   "icon": "🧊",
+   "id": "cold-coffee",
+   "items": [
+    {
+     "available": true,
+     "badge": "",
+     "desc": "اسپرسوی دوبل روی یخ",
+     "id": "iced-americano",
+     "name": "آیس آمریکانو",
+     "price": 125000
+    },
+    {
+     "available": true,
+     "badge": "پرفروش",
+     "desc": "اسپرسو، شیر سرد و یخ",
+     "id": "iced-latte",
+     "name": "آیس لاته",
+     "price": 155000
+    },
+    {
+     "available": false,
+     "badge": "",
+     "desc": "۱۸ ساعت دم سرد، طعم شیرین طبیعی",
+     "id": "cold-brew",
+     "name": "کلد برو",
+     "price": 165000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "بستنی وانیلی و شات اسپرسوی داغ",
+     "id": "affogato",
+     "name": "آفوگاتو",
+     "price": 175000
+    }
+   ],
+   "name": "قهوه سرد"
+  },
+  {
+   "icon": "🍹",
+   "id": "cold-drinks",
+   "items": [
+    {
+     "available": true,
+     "badge": "",
+     "desc": "نعنای تازه، لیمو و سودا",
+     "id": "mojito",
+     "name": "موهیتو",
+     "price": 135000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "لیموترش تازه و نعنا",
+     "id": "lemonade",
+     "name": "لیموناد خانگی",
+     "price": 115000
+    },
+    {
+     "available": true,
+     "badge": "جدید",
+     "desc": "توت‌فرنگی، موز و ماست یونانی",
+     "id": "smoothie-berry",
+     "name": "اسموتی توت‌فرنگی",
+     "price": 175000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "بستنی شکلاتی و سس فاج",
+     "id": "milkshake-choco",
+     "name": "میلک‌شیک شکلات",
+     "price": 185000
+    }
+   ],
+   "name": "نوشیدنی سرد"
+  },
+  {
+   "icon": "🍵",
+   "id": "tea",
+   "items": [
+    {
+     "available": true,
+     "badge": "",
+     "desc": "چای ایرانی دم‌کشیده با هل",
+     "id": "black-tea",
+     "name": "چای سیاه",
+     "price": 75000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "ادویه‌های گرم و شیر",
+     "id": "masala",
+     "name": "چای ماسالا",
+     "price": 125000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "بابونه، به‌لیمو و گل‌گاوزبان",
+     "id": "herbal",
+     "name": "دمنوش آرامش",
+     "price": 105000
+    }
+   ],
+   "name": "چای و دمنوش"
+  },
+  {
+   "icon": "🍰",
+   "id": "dessert",
+   "items": [
+    {
+     "available": true,
+     "badge": "پرفروش",
+     "desc": "با سس توت‌فرنگی تازه",
+     "id": "cheesecake",
+     "name": "چیزکیک نیویورکی",
+     "price": 165000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "لایه‌های شکلات تلخ و گاناش",
+     "id": "choco-cake",
+     "name": "کیک شکلاتی",
+     "price": 145000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "ماسکارپونه و قهوه‌ی اسپرسو",
+     "id": "tiramisu",
+     "name": "تیرامیسو",
+     "price": 185000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "تازه و لایه‌لایه، پخت روز",
+     "id": "croissant",
+     "name": "کروسان کره‌ای",
+     "price": 95000
+    }
+   ],
+   "name": "کیک و دسر"
+  },
+  {
+   "icon": "🥐",
+   "id": "breakfast",
+   "items": [
+    {
+     "available": true,
+     "badge": "",
+     "desc": "تخم‌مرغ، سوسیس، لوبیا و نان تست",
+     "id": "english-breakfast",
+     "name": "صبحانه انگلیسی",
+     "price": 295000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "گوجه‌ی تازه و نان سنگک",
+     "id": "omelette",
+     "name": "املت ایرانی",
+     "price": 165000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "مرغ گریل، کاهو و سس سزار خانگی",
+     "id": "caesar-salad",
+     "name": "سالاد سزار",
+     "price": 265000
+    },
+    {
+     "available": true,
+     "badge": "",
+     "desc": "مرغ، ژامبون، تخم‌مرغ و سیب‌زمینی",
+     "id": "club-sandwich",
+     "name": "کلاب ساندویچ",
+     "price": 275000
+    },
+    {
+     "id": "pizza",
+     "name": "پیتزا مخصوص دیاکو",
+     "desc": "خمیر تازه و پنیر کش‌دار، پخت روز",
+     "price": 385000,
+     "available": true,
+     "badge": "پیشنهاد دیاکو"
+    },
+    {
+     "id": "pasta-alfredo",
+     "name": "پاستا آلفردو",
+     "desc": "سس خامه‌ای، مرغ گریل و پارمزان",
+     "price": 345000,
+     "available": true,
+     "badge": ""
+    }
+   ],
+   "name": "صبحانه و غذا"
+  }
+ ],
+ "sample": true,
+ "instagram_posts": [
+  {
+   "title": "فضای کافه؛ نور گرم و دکور صنعتی",
+   "url": "https://www.instagram.com/reel/DQUTx_qjUT0/"
+  },
+  {
+   "title": "دانه‌های قهوه‌ی تازه‌ی دیاکو",
+   "url": "https://www.instagram.com/reel/Dc0h7WpNIT-/"
+  },
+  {
+   "title": "پشت بار دیاکو",
+   "url": "https://www.instagram.com/reel/DPyuj-iDTYl/"
+  },
+  {
+   "title": "حال‌وهوای دیاکو",
+   "url": "https://www.instagram.com/reel/DNkmFgwNKWF/"
+  }
+ ]
+}
