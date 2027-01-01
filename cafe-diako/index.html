@@ -254,6 +254,7 @@ html{scroll-behavior:smooth}
 .test-timer .tt-num{font-size:30px;font-weight:800;color:#fff;line-height:1.1;font-variant-numeric:tabular-nums}
 .test-timer .tt-lab{font-size:11px;color:var(--muted)}
 </style>
+<link rel="preload" as="fetch" href="hero.json?v=20270102b" crossorigin>
 </head>
 <body>
 <header class="hero">
@@ -464,7 +465,7 @@ renderMenu = function(){ _renderMenu(); watchReveals(); };
 fetch("menu.json?v=" + Date.now())
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
   .then(d => { DATA = d; renderInfo(); renderFeatured(); renderChips(); renderMenu(); renderInstagram(); watchReveals();
-  fetch("photos.json?v=20270102a").then(r => { if(!r.ok) throw 0; return r.json(); }).catch(() => fetch("photos.json?v=" + Date.now()).then(r => r.json())).then(ph => {
+  Promise.all([fetch("hero.json?v=20270102b").then(r=>r.json()).catch(()=>({})),fetch("itemphotos.json?v=20270102b").then(r=>r.json()).catch(()=>({}))]).then(([ph,ip]) => { ph.items = ip.items || {};
     if (ph.wall){
       const hero = document.querySelector(".hero");
       hero.classList.add("has-wall");
