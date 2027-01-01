@@ -522,9 +522,9 @@
           "available": true
         },
         {
-          "id": "mushroom-sauce",
-          "name": "سس قارچ",
-          "price": 520000,
+          "id": "fries-sausage-mushroom",
+          "name": "سیب‌زمینی سوسیس قارچ",
+          "price": 250000,
           "desc": "",
           "available": true
         }
