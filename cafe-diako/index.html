@@ -196,6 +196,8 @@ footer .fname{color:var(--amber2);font-weight:800;font-size:17px}
 </head>
 <body>
 <header class="hero">
+  <video id="bg-video" muted loop playsinline preload="none" aria-hidden="true"></video>
+  <div class="hero-shade"></div>
   <div class="latin-bg" aria-hidden="true">DIACO</div>
   <div class="lamps" aria-hidden="true">
     <div class="lamp"><div class="cord"></div><div class="shade"></div><div class="bulb"></div></div>
@@ -380,6 +382,12 @@ fetch("menu.json?v=" + Date.now())
       const st = document.createElement("style");
       st.textContent = `body::before{background-image:linear-gradient(rgba(13,21,18,.55),rgba(13,21,18,.55)),url(${ph.wall})}`;
       document.head.appendChild(st);
+    }
+    if (ph.video && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const v = document.getElementById("bg-video");
+      if (ph.poster) v.poster = ph.poster;
+      v.src = ph.video;
+      v.play().catch(() => {});
     }
     let changed = false;
     DATA.categories.forEach(c => c.items.forEach(it => {
